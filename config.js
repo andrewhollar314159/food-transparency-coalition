@@ -22,5 +22,5 @@ window.SITE_CONFIG = {
 
   // The petition document itself, e.g.
   // "https://www.regulations.gov/document/FDA-2026-P-1234-0001"
-  filingUrl: "https://www.regulations.gov/document/FDA-2026-P-14725-0001"
+  filingUrl: "https://downloads.regulations.gov/FDA-2026-P-14725-0001/attachment_1.pdf"
 };
