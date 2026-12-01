@@ -14,13 +14,13 @@
 window.SITE_CONFIG = {
   // Show the "Sign the petition" buttons and the closing sign-up section.
   // Leave false until the petition is posted, then switch to true.
-  showPetition: false,
+  showPetition: true,
 
   // The "Comment" page for the petition document, e.g.
   // "https://www.regulations.gov/commenton/FDA-2026-P-1234-0001"
-  signUrl: "",
+  signUrl: "https://www.regulations.gov/commenton/FDA-2026-P-14725-0001",
 
   // The petition document itself, e.g.
   // "https://www.regulations.gov/document/FDA-2026-P-1234-0001"
-  filingUrl: ""
+  filingUrl: "https://www.regulations.gov/document/FDA-2026-P-14725-0001"
 };
