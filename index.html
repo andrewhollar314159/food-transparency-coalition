@@ -125,6 +125,17 @@
   .action h3 { margin: 14px 0 0; font: 700 19px var(--sans); }
   .action p { margin: 8px 0 16px; font: 400 16px/1.55 var(--sans); color: #555; }
 
+  /* How to comment guide */
+  .guide { margin-top: 28px; background: var(--cream); border: 1px solid var(--sand-line); border-radius: 14px; padding: clamp(24px,4vw,40px) clamp(20px,4vw,44px); }
+  .guide h3 { margin: 0; font: 800 clamp(22px,3vw,26px)/1.2 var(--sans); letter-spacing: -0.01em; }
+  .guide-intro { margin: 10px 0 0; font: 400 16px/1.55 var(--sans); color: #555; max-width: 680px; }
+  .guide-steps { margin: 22px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 12px; max-width: 760px; font: 400 16px/1.55 var(--sans); color: #333; }
+  .guide-steps li::marker { color: var(--green); font-weight: 800; }
+  .guide-steps b { color: var(--ink); }
+  .prompts { margin: 24px 0 28px; background: #fff; border-left: 4px solid var(--rust); border-radius: 0 10px 10px 0; padding: 16px 20px; max-width: 720px; }
+  .prompts-title { margin: 0; font: 700 15px var(--sans); color: var(--rust-deep); }
+  .prompts ul { margin: 10px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font: 400 16px/1.5 var(--sans); color: #333; }
+
   /* Stories */
   .stories { margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 20px; }
   .story { border: 1px solid var(--sand-line); border-radius: 14px; overflow: hidden; background: #fff; }
@@ -178,7 +189,7 @@
         <li>Protection for people with allergies, religious practices, and other dietary needs</li>
       </ul>
       <div data-petition hidden>
-        <a class="btn" style="margin-top:32px;" href="#" data-link="sign">Sign the petition</a>
+        <a class="btn" style="margin-top:32px;" href="#" data-link="sign">Comment to the FDA</a>
         <p class="cta-note">Opens the FDA’s official comment page on Regulations.gov</p>
       </div>
     </div>
@@ -281,13 +292,13 @@
       <div class="action">
         <div class="big" aria-hidden="true">1</div>
         <h3>Comment on the petition</h3>
-        <p>Add your name in support of full ingredient disclosure. It takes 30 seconds.</p>
-        <a class="text-link" href="#" data-link="sign">Sign now</a>
+        <p>Tell the FDA, in your own words, why you support full ingredient disclosure. A few sentences about how hidden ingredients affect you or your family is enough.</p>
+        <a class="text-link" href="#" data-link="sign">Write your comment →</a>
       </div>
       <div class="action">
         <div class="big" aria-hidden="true">2</div>
         <h3>Share with friends &amp; family</h3>
-        <p>Send the petition to the people around you. Every signature helps show the importance.</p>
+        <p>Send the petition to the people around you. Every comment helps show how much this matters.</p>
         <button type="button" class="text-link" data-share>Share the link</button>
       </div>
       <div class="action" hidden>
@@ -295,6 +306,28 @@
         <h3>Tell your story</h3>
         <p>Post how vague ingredients affect you and your family with <strong>#EveryIngredient</strong>.</p>
       </div>
+    </div>
+
+    <div class="guide" id="how-to-comment">
+      <h3>How to write your comment</h3>
+      <p class="guide-intro">The FDA reads public comments to understand how a rule would affect real people. Your experience is the most powerful part.</p>
+      <ol class="guide-steps">
+        <li><b>Say you support it.</b> For example: “I support Citizen Petition FDA-2026-P-14725 asking the FDA to require full disclosure of every ingredient and processing aid.”</li>
+        <li><b>Explain how it affects you.</b> Food allergies, alpha-gal syndrome, a religious or ethical diet, or caring for someone who has one: what do you do today to find out what’s in your food, and what has gone wrong?</li>
+        <li><b>Be specific.</b> “I called three manufacturers last month to ask what’s in ‘natural flavors’ and none would tell me” says more than “labels are confusing.”</li>
+        <li><b>Use your own words.</b> Personal details matter more than polished writing, and identical copy-and-paste comments are often counted together.</li>
+        <li><b>Keep private details out.</b> Comments are posted publicly. Including your name is optional, so leave out anything you wouldn’t want online, like your address or full medical history.</li>
+      </ol>
+      <div class="prompts">
+        <p class="prompts-title">Not sure what to say? Finish one of these:</p>
+        <ul>
+          <li>“Reading labels is hard for my family because…”</li>
+          <li>“The last time a hidden ingredient caused a problem…”</li>
+          <li>“If every ingredient were listed, I would…”</li>
+        </ul>
+      </div>
+      <a class="btn" href="#" data-link="sign">Write your comment</a>
+      <p class="cta-note">Opens the FDA’s official comment page on Regulations.gov</p>
     </div>
   </section>
 
@@ -321,9 +354,9 @@
   <section class="final" id="sign" data-petition hidden>
     <p style="margin:0; font:700 13px var(--sans); letter-spacing:0.14em; color:#8b857a;">THE FDA IS LISTENING. MAKE IT COUNT.</p>
     <h2 style="margin:20px 0 0; font:900 clamp(46px,10vw,92px)/1 var(--sans); letter-spacing:-0.04em;">Every. Single.<br>Ingredient.</h2>
-    <p style="margin:24px auto 0; font:400 clamp(17px,2.2vw,20px)/1.5 var(--sans); color:#b9b3a6; max-width:560px;">Every signature strengthens the case for full disclosure. Add yours — it takes 30 seconds.</p>
+    <p style="margin:24px auto 0; font:400 clamp(17px,2.2vw,20px)/1.5 var(--sans); color:#b9b3a6; max-width:560px;">Every comment strengthens the case for full disclosure. Add yours in your own words — a few sentences is enough.</p>
     <div style="margin-top:40px; display:flex; flex-wrap:wrap; justify-content:center; gap:16px;">
-      <a class="btn btn-light" href="#" data-link="sign">Sign the petition</a>
+      <a class="btn btn-light" href="#" data-link="sign">Comment to the FDA</a>
       <a class="btn btn-ghost" href="#" data-link="filing">Read the full FDA filing</a>
     </div>
     <p style="margin:44px 0 0; font:400 17px var(--sans); color:#8b857a;">Because we just want to know what we can eat.</p>
@@ -365,7 +398,7 @@
     } else {
       a.addEventListener('click', function (e) {
         e.preventDefault();
-        toast('The petition opens for public signatures once the FDA posts it. Check back soon!');
+        toast('The petition opens for public comments once the FDA posts it. Check back soon!');
       });
     }
   });

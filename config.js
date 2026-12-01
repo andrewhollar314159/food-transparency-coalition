@@ -7,12 +7,12 @@
  *  (it will look like FDA-2026-P-1234), paste the two links below.
  *  You can find both on the petition's page at regulations.gov.
  *
- *  Until these are filled in, the "Sign the petition" and
+ *  Until these are filled in, the "Comment to the FDA" and
  *  "Read the full FDA filing" buttons show a friendly
  *  "opening soon" message instead of a broken link.
  */
 window.SITE_CONFIG = {
-  // Show the "Sign the petition" buttons and the closing sign-up section.
+  // Show the "Comment to the FDA" buttons and the closing comment section.
   // Leave false until the petition is posted, then switch to true.
   showPetition: true,
 
