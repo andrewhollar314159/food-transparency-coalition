@@ -44,11 +44,14 @@
   .callout p { margin: 0; color: var(--ink); font-weight: 500; }
 
   .lede { margin: 18px 0 0; font: 500 clamp(19px,2.6vw,23px)/1.5 var(--sans); color: var(--ink); }
-  .members { margin: 20px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
-  .members li { display: flex; width: min(100%, 380px); }
-  .members li > a { flex: 1; }
-  .members li > a { display: flex; align-items: center; gap: 12px; border: 1px solid #e2ded5; border-radius: 12px; padding: 14px 20px; font: 600 16px var(--sans); background: #fff; transition: border-color 0.15s ease; }
-  .members li > a:hover, .members li > a:focus-visible { opacity: 1; border-color: var(--green); }
+  .members { margin: 20px 0 0; padding: 0; list-style: none; border: 1px solid #e2ded5; border-radius: 12px; background: #fff; overflow: hidden; }
+  .members > li { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px 24px; align-items: center; padding: 14px 20px; }
+  .members > li + li { border-top: 1px solid #e2ded5; }
+  .members .org { display: flex; align-items: center; gap: 12px; font: 600 16px var(--sans); }
+  .members a.org:hover, .members a.org:focus-visible { opacity: 1; color: var(--green); }
+  .members .people { margin: 0; padding: 0; list-style: none; font: 400 15px/1.45 var(--sans); color: #333; }
+  .members .people b { font-weight: 600; color: var(--ink); }
+  @media (max-width: 560px) { .members > li { grid-template-columns: 1fr; } .members .people { padding-left: 66px; } }
   .members .logo { flex: none; width: 54px; height: 54px; border-radius: 8px; background: var(--cream); box-shadow: inset 0 0 0 1px var(--sand-line); display: inline-flex; align-items: center; justify-content: center; overflow: hidden; font: 800 15px var(--sans); color: var(--green); }
   .members .logo::before { content: attr(data-mark); }
   .members .logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
@@ -83,11 +86,20 @@
   <h2>Coalition Members</h2>
   <!-- Keep this list in step with the coalition list on index.html. -->
   <ul class="members">
-    <li><a href="https://foodisgood.com/" target="_blank" rel="noopener"><span class="logo" aria-hidden="true"><img src="/assets/logos/fig.png" alt="" width="36" height="36" loading="lazy" decoding="async"></span>Fig: Food is Good</a></li>
-    <li><a href="https://www.alphagalfoundation.org/" target="_blank" rel="noopener"><span class="logo" aria-hidden="true"><img src="/assets/logos/alphagal-foundation.webp" alt="" width="36" height="36" loading="lazy" decoding="async"></span>Alpha-gal Foundation</a></li>
-    <li><a href="https://menutrinfo.com/" target="_blank" rel="noopener"><span class="logo" aria-hidden="true"><img src="/assets/logos/menutrinfo.jpg" alt="" width="36" height="36" loading="lazy" decoding="async"></span>MenuTrinfo</a></li>
-    <li><a href="https://alphagalaction.org/" target="_blank" rel="noopener"><span class="logo" aria-hidden="true"><img src="/assets/logos/alphagal-action.png" alt="" width="36" height="36" loading="lazy" decoding="async"></span>Alpha-gal Alliance Action Fund</a></li>
-    <li><a href="https://www.allergenfreecooking.com/" target="_blank" rel="noopener"><span class="logo" aria-hidden="true"><img src="/assets/logos/allergen-free-cooking.png" alt="" width="36" height="36" loading="lazy" decoding="async"></span>Allergen Free Cooking</a></li>
+    <li><a class="org" href="https://foodisgood.com/" target="_blank" rel="noopener"><span class="logo" aria-hidden="true"><img src="/assets/logos/fig.png" alt="" width="36" height="36" loading="lazy" decoding="async"></span>Fig: Food is Good</a>
+      <ul class="people"><li><b>Andrew Hollar</b>, Co-founder</li><li><b>Tyler Scheviak</b>, CMO</li></ul></li>
+    <li><a class="org" href="https://www.allergenfreecooking.com/" target="_blank" rel="noopener"><span class="logo" aria-hidden="true"><img src="/assets/logos/allergen-free-cooking.png" alt="" width="36" height="36" loading="lazy" decoding="async"></span>Allergen Free Cooking</a>
+      <ul class="people"><li><b>Michelle HW Hill</b>, BS, CP-FS, CFPM, Owner</li></ul></li>
+    <li><a class="org" href="https://alphagalaction.org/" target="_blank" rel="noopener"><span class="logo" aria-hidden="true"><img src="/assets/logos/alphagal-action.png" alt="" width="36" height="36" loading="lazy" decoding="async"></span>Alpha-gal Alliance Action Fund</a>
+      <ul class="people"><li><b>Sharon Forsyth</b>, Executive Director</li></ul></li>
+    <li><a class="org" href="https://www.alphagalfoundation.org/" target="_blank" rel="noopener"><span class="logo" aria-hidden="true"><img src="/assets/logos/alphagal-foundation.webp" alt="" width="36" height="36" loading="lazy" decoding="async"></span>Alpha-gal Foundation</a>
+      <ul class="people"><li><b>Candice Matthis</b>, Co-founder</li><li><b>Debbie Nichols</b>, Co-founder</li></ul></li>
+    <li><span class="org"><span class="logo" aria-hidden="true"><img src="/assets/logos/ftc-member.png" alt="" width="36" height="36" loading="lazy" decoding="async"></span>Food Transparency Coalition</span>
+      <ul class="people"><li><b>Christina LiPuma</b>, MPH, RDN, CDCES</li></ul></li>
+    <li><span class="org"><span class="logo" aria-hidden="true"><img src="/assets/logos/francoeur.png" alt="" width="36" height="36" loading="lazy" decoding="async"></span>Francoeur Law Office, PLLC</span>
+      <ul class="people"><li><b>Laurel J. Francoeur</b>, Esq., Owner</li></ul></li>
+    <li><a class="org" href="https://menutrinfo.com/" target="_blank" rel="noopener"><span class="logo" aria-hidden="true"><img src="/assets/logos/menutrinfo.jpg" alt="" width="36" height="36" loading="lazy" decoding="async"></span>MenuTrinfo</a>
+      <ul class="people"><li><b>Betsy Craig</b>, CEO and Founder</li></ul></li>
   </ul>
 
   <div class="cta" data-petition hidden><a class="btn" href="/#sign">Comment to the FDA</a></div>
