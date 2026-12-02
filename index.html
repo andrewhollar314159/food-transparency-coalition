@@ -96,22 +96,24 @@
 
   /* Mission demo */
   .label-card { flex: 1.1 1 340px; min-width: 0; background: #fff; border: 1px solid var(--sand-line); border-radius: 16px; overflow: hidden; box-shadow: 0 20px 50px rgba(28,26,22,0.1); padding: 20px clamp(16px,2.5vw,24px) 28px; }
+  .label-card { padding: 0 0 6px; border-radius: 20px; }
+  .product { display: flex; align-items: center; gap: 14px; padding: 18px clamp(16px,2.5vw,24px); background: linear-gradient(120deg, #fff4f3, #fffbe8); border-bottom: 1px solid var(--sand-line); }
+  .product-art { flex: none; width: 48px; height: 48px; }
+  .product-name { font: 800 17px/1.25 var(--sans); }
+  .product-meta { margin-top: 3px; font: 500 13px var(--sans); color: #8a857b; }
+  .panel { margin: 18px clamp(16px,2.5vw,24px) 0; }
+  .panel-body { margin-top: 8px; border-radius: 10px; padding: 14px clamp(12px,2vw,18px); }
+  .panel-now .panel-body { background: #f6f5f1; border: 1px dashed #d6d1c6; }
+  .panel-now .label-text { color: #a8a397; }
+  .panel-future { margin-bottom: 18px; }
+  .panel-future .panel-body { background: #f2f6fd; border: 1.5px solid var(--rust); box-shadow: 0 8px 24px rgba(63,111,192,0.14); }
+  .panel-future .label-text { color: #5d6478; }
+  .reveal { color: var(--green); font-weight: 800; }
+  .flag { color: #c62828; }
   .tag { display: flex; align-items: center; gap: 8px; }
   .tag i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; color: #fff; display: inline-flex; align-items: center; justify-content: center; font: 700 12px var(--sans); }
   .tag b { font: 800 12px var(--sans); letter-spacing: 0.08em; }
   .label-text { font: 400 clamp(15px,2vw,17px)/1.55 'Archivo Narrow', 'Arial Narrow', sans-serif; color: #9a958c; }
-  .flavor-toggle { color: var(--ink); font-weight: 700; background: #f0ede6; border-radius: 6px; padding: 2px 8px; box-shadow: 0 0 0 1.5px var(--ink); white-space: nowrap; font-family: inherit; line-height: inherit; }
-  .flavor-toggle:hover { background: #e7e2d7; }
-  .popover { margin: 12px 0 6px; position: relative; background: #fff; border: 1px solid var(--sand-line); border-radius: 12px; padding: 12px 18px; width: fit-content; max-width: 100%; box-sizing: border-box; box-shadow: 0 20px 48px rgba(28,26,22,0.18); }
-  .popover::before { content: ""; position: absolute; top: -8px; left: var(--arrow-x, 76px); width: 14px; height: 14px; background: #fff; border-left: 1px solid var(--sand-line); border-top: 1px solid var(--sand-line); transform: rotate(45deg); }
-  .popover dl { margin: 0; display: grid; grid-template-columns: auto 1fr; column-gap: clamp(14px,2vw,24px); row-gap: 8px; font: 400 14px var(--sans); align-items: center; }
-  .popover dt { font-weight: 700; }
-  .popover dd { margin: 0; color: #777; display: flex; align-items: center; gap: 8px; }
-  .info { position: relative; width: 15px; height: 15px; border-radius: 50%; border: 1px solid #c9c4ba; color: #9a958c; display: inline-flex; align-items: center; justify-content: center; font: 600 10px var(--sans); }
-  .info:hover, .info[aria-expanded="true"] { border-color: #777; color: #444; }
-  .info::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 8px); right: -10px; background: var(--ink); color: #fff; font: 500 12px/1.3 var(--sans); padding: 6px 10px; border-radius: 6px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .12s; z-index: 2; }
-  .info:focus-visible::after, .info[aria-expanded="true"]::after { opacity: 1; }
-  @media (hover: hover) { .info:hover::after { opacity: 1; } }
   .steps { flex: 1 1 300px; display: flex; flex-direction: column; gap: 22px; margin: 0; padding: 0; list-style: none; }
   .steps li { display: flex; gap: 16px; }
   .steps .n { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--green-deep); color: #f2efe6; display: inline-flex; align-items: center; justify-content: center; font: 700 14px var(--sans); }
@@ -254,28 +256,30 @@
 
     <div style="margin-top:40px; display:flex; flex-wrap:wrap; gap:clamp(32px,4vw,56px); align-items:center;">
       <div class="label-card">
-        <div style="font:700 17px var(--sans);">Sunny Farms Strawberry Lemonade <span style="font:400 14px var(--sans); color:#999;">· 52 fl oz</span></div>
+        <div class="product">
+          <svg class="product-art" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
+            <path d="M11 8 H37 L34 43 Q33.8 45 31.8 45 H16.2 Q14.2 45 14 43 Z" fill="#fdf3c8" fill-opacity="0.5"/>
+            <g stroke="#f5a623" stroke-width="1.8" stroke-linecap="round">
+              <path d="M24 17 V20 M24 36 V39 M13.5 28 H16.5 M31.5 28 H34.5 M16.6 20.6 L18.7 22.7 M29.3 33.3 L31.4 35.4 M16.6 35.4 L18.7 33.3 M29.3 22.7 L31.4 20.6"/>
+            </g>
+            <circle cx="24" cy="28" r="6" fill="#f7c948" stroke="#f5a623" stroke-width="1.2"/>
+            <path d="M11 8 H37 L34 43 Q33.8 45 31.8 45 H16.2 Q14.2 45 14 43 Z" fill="none" stroke="#9fb4d6" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M15.2 11 L17.4 41" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>
+          </svg>
+          <div><div class="product-name">Sunny Farms Strawberry Lemonade</div><div class="product-meta">52 fl oz · Example product</div></div>
+        </div>
 
-        <div style="margin-top:16px;">
-          <div class="tag"><i style="background:var(--rust);" aria-hidden="true">✕</i><b style="color:var(--rust);">NOW</b></div>
-          <div style="margin-top:8px; border:1.5px solid #ddd; padding:12px clamp(12px,2vw,16px); background:#fafaf8;">
+        <div class="panel panel-now">
+          <div class="tag"><i style="background:#a39d92;" aria-hidden="true">✕</i><b style="color:#8a857b;">TODAY’S LABEL</b></div>
+          <div class="panel-body">
             <p class="label-text" style="margin:0;"><strong style="font-weight:700;">INGREDIENTS:</strong> WATER, SUGAR, STRAWBERRY JUICE, LEMON JUICE, CITRIC ACID, NATURAL FLAVORS, COLOR, PECTIN.</p>
           </div>
         </div>
 
-        <div style="margin-top:16px;">
-          <div class="tag"><i style="background:var(--green);" aria-hidden="true">✓</i><b style="color:var(--green);">FUTURE</b></div>
-          <div style="margin-top:8px; border:1.5px solid #222; padding:12px clamp(12px,2vw,16px);">
-            <p class="label-text" style="margin:0; line-height:1.7;"><strong style="font-weight:700; color:#555;">INGREDIENTS:</strong> WATER, SUGAR, STRAWBERRY JUICE, LEMON JUICE, CITRIC ACID, <button type="button" class="flavor-toggle" aria-expanded="true" aria-controls="mission-popover">NATURAL FLAVORS <span aria-hidden="true">▾</span></button>,</p>
-            <div class="popover" id="mission-popover">
-              <dl>
-                <dt>Lemon oil</dt><dd>flavor <button type="button" class="info" data-tip="From: lemon peel" aria-label="Where lemon oil comes from">i</button></dd>
-                <dt>Glycerin</dt><dd>carrier <button type="button" class="info" data-tip="From: vegetable oils or animal fat" aria-label="Where glycerin comes from">i</button></dd>
-                <dt>Maltodextrin</dt><dd>carrier <button type="button" class="info" data-tip="From: corn, rice, or potato starch" aria-label="Where maltodextrin comes from">i</button></dd>
-              </dl>
-            </div>
-            <p class="label-text" style="margin:0; line-height:1.7;">COLOR <strong style="font-weight:700; color:#111;">(CARMINE)</strong>, PECTIN.</p>
-            <p class="label-text" style="margin:0;"><strong style="font-weight:700; color:#555;">PROCESSING AIDS:</strong> <strong style="font-weight:700; color:#111;">SILICON DIOXIDE, BENTONITE.</strong></p>
+        <div class="panel panel-future">
+          <div class="tag"><i style="background:var(--green);" aria-hidden="true">✓</i><b style="color:var(--green);">WITH FULL DISCLOSURE</b></div>
+          <div class="panel-body">
+            <p class="label-text" style="margin:0; line-height:1.7;"><strong style="font-weight:700; color:#555;">INGREDIENTS:</strong> WATER, SUGAR, STRAWBERRY JUICE, LEMON JUICE, CITRIC ACID, <span class="flag">NATURAL FLAVORS</span> (<b class="reveal">LEMON OIL</b> (FLAVOR), <b class="reveal">GLYCERIN</b> (CARRIER), <b class="reveal">MALTODEXTRIN</b> (CARRIER)), <span class="flag">COLOR</span> (<b class="reveal">CARMINE</b>), PECTIN<br><strong class="flag" style="font-weight:700;">PROCESSING AIDS:</strong> <b class="reveal">SILICON DIOXIDE</b>, <b class="reveal">BENTONITE</b></p>
           </div>
         </div>
       </div>
@@ -434,49 +438,6 @@
         toast(data.url);
       }
     });
-  });
-
-  // "Natural flavors" reveal
-  var toggle = document.querySelector('.flavor-toggle');
-  var pop = document.getElementById('mission-popover');
-  toggle.addEventListener('click', function () {
-    var open = toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-expanded', String(!open));
-    toggle.querySelector('span').textContent = open ? '▸' : '▾';
-    pop.hidden = open;
-    alignArrow();
-  });
-  // Point the popover's arrow at the middle of the "Natural flavors" button
-  // and slide the popover sideways so it sits under the button
-  function alignArrow() {
-    if (pop.hidden) return;
-    pop.style.marginLeft = '0px';
-    var box = pop.parentElement, cs = getComputedStyle(box);
-    var left = box.getBoundingClientRect().left + parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth);
-    var room = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    var t = toggle.getBoundingClientRect(), w = pop.offsetWidth;
-    var center = t.left + t.width / 2 - left;
-    var shift = Math.max(0, Math.min(center - 40, room - w));
-    pop.style.marginLeft = shift + 'px';
-    var x = center - shift - 8;
-    pop.style.setProperty('--arrow-x', Math.max(12, Math.min(x, w - 28)) + 'px');
-  }
-  alignArrow();
-  window.addEventListener('resize', alignArrow);
-  if (document.fonts) document.fonts.ready.then(alignArrow);
-
-  // Ingredient source tooltips (tap-friendly)
-  var infos = document.querySelectorAll('.info');
-  infos.forEach(function (b) {
-    b.addEventListener('click', function (e) {
-      e.stopPropagation();
-      var was = b.getAttribute('aria-expanded') === 'true';
-      infos.forEach(function (o) { o.setAttribute('aria-expanded', 'false'); });
-      b.setAttribute('aria-expanded', String(!was));
-    });
-  });
-  document.addEventListener('click', function () {
-    infos.forEach(function (o) { o.setAttribute('aria-expanded', 'false'); });
   });
 
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
