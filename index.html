@@ -154,9 +154,16 @@
   .members li > a { flex: 1; }
   .members li > a { display: flex; align-items: center; gap: 12px; border: 1px solid #e2ded5; border-radius: 12px; padding: clamp(14px,2vw,18px) clamp(18px,3vw,28px); font: 600 16px var(--sans); transition: border-color 0.15s ease, background-color 0.15s ease; }
   .members li > a:hover, .members li > a:focus-visible { opacity: 1; border-color: var(--green); background: #fbfaf7; }
-  .members .logo { flex: none; width: 36px; height: 36px; border-radius: 8px; background: var(--cream); box-shadow: inset 0 0 0 1px var(--sand-line); display: inline-flex; align-items: center; justify-content: center; overflow: hidden; font: 800 15px var(--sans); color: var(--green); }
+  .members .logo { flex: none; width: 54px; height: 54px; border-radius: 8px; background: var(--cream); box-shadow: inset 0 0 0 1px var(--sand-line); display: inline-flex; align-items: center; justify-content: center; overflow: hidden; font: 800 15px var(--sans); color: var(--green); }
   .members .logo::before { content: attr(data-mark); }
   .members .logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  /* Wide screens: one evenly spaced row, logo above name */
+  @media (min-width: 900px) {
+    .members { flex-direction: row; justify-content: space-evenly; align-items: stretch; gap: 16px; }
+    .members li { width: auto; flex: 1 1 0; max-width: 210px; }
+    .members li > a { flex-direction: column; justify-content: flex-start; text-align: center; gap: 10px; padding: 20px 14px; line-height: 1.3; }
+    .members .logo { width: 66px; height: 66px; }
+  }
 
   /* Final CTA + footer */
   .final { background: var(--night); color: #f4f2ed; padding: clamp(64px,9vw,100px) clamp(20px,5vw,80px) clamp(64px,9vw,96px); text-align: center; }
@@ -351,7 +358,7 @@
       <li><a href="https://www.alphagalfoundation.org/" target="_blank" rel="noopener"><span class="logo" aria-hidden="true"><img src="/assets/logos/alphagal-foundation.webp" alt="" width="36" height="36" loading="lazy" decoding="async"></span>Alpha-gal Foundation</a></li>
       <li><a href="https://menutrinfo.com/" target="_blank" rel="noopener"><span class="logo" aria-hidden="true"><img src="/assets/logos/menutrinfo.jpg" alt="" width="36" height="36" loading="lazy" decoding="async"></span>MenuTrinfo</a></li>
       <li><a href="https://alphagalaction.org/" target="_blank" rel="noopener"><span class="logo" aria-hidden="true"><img src="/assets/logos/alphagal-action.png" alt="" width="36" height="36" loading="lazy" decoding="async"></span>Alpha-gal Alliance Action Fund</a></li>
-      <li><a href="https://www.allergenfreecooking.com/" target="_blank" rel="noopener"><span class="logo" aria-hidden="true"><img src="/assets/logos/allergen-free-cooking.ico" alt="" width="36" height="36" loading="lazy" decoding="async"></span>Allergen Free Cooking</a></li>
+      <li><a href="https://www.allergenfreecooking.com/" target="_blank" rel="noopener"><span class="logo" aria-hidden="true"><img src="/assets/logos/allergen-free-cooking.png" alt="" width="36" height="36" loading="lazy" decoding="async"></span>Allergen Free Cooking</a></li>
     </ul>
   </section>
 
