@@ -65,6 +65,8 @@
   /* Buttons */
   .btn { display: inline-block; font: 700 16px var(--sans); padding: 17px 38px; background: var(--ink); color: #fff; transition: background .15s, opacity .15s; }
   .btn:hover { opacity: 1; background: #333; }
+  .btn-pale { background: #dfe9f8; color: var(--night); }
+  .btn-pale:hover { background: #cddcf3; }
   .btn-light { background: #f4f2ed; color: var(--night); padding: 20px clamp(32px,4vw,52px); font-size: 18px; }
   .btn-light:hover { background: #fff; }
   .btn-ghost { background: transparent; color: #f4f2ed; border: 1.5px solid rgba(244,242,237,0.4); padding: 20px clamp(28px,3.5vw,44px); font: 600 18px var(--sans); }
@@ -201,8 +203,10 @@
         <li>Protection for people with allergies, religious practices, and other dietary needs</li>
       </ul>
       <div data-petition hidden>
-        <a class="btn" style="margin-top:32px;" href="#" data-link="sign">Comment to the FDA</a>
-        <p class="cta-note">Opens the FDA’s official comment page on Regulations.gov</p>
+        <div style="margin-top:32px; display:flex; flex-wrap:wrap; gap:12px;">
+          <div style="width:min-content;"><a style="white-space:nowrap;" class="btn btn-pale" href="#" data-link="filing">Read the Petition</a><p class="cta-note">Download &amp; Read the Petition</p></div>
+          <div style="width:min-content;"><a style="white-space:nowrap;" class="btn" href="#" data-link="sign">Comment to the FDA</a><p class="cta-note">Opens the FDA’s official comment page on Regulations.gov</p></div>
+        </div>
       </div>
     </div>
 
