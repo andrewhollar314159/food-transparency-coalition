@@ -165,8 +165,8 @@
   /* Coalition */
   .members { margin: 32px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; align-items: center; gap: 12px; }
   .members li { display: flex; width: min(100%, 380px); }
-  .members li > a { flex: 1; }
-  .members li > a { display: flex; align-items: center; gap: 12px; border: 1px solid #e2ded5; border-radius: 12px; padding: clamp(14px,2vw,18px) clamp(18px,3vw,28px); font: 600 16px var(--sans); transition: border-color 0.15s ease, background-color 0.15s ease; }
+  .members li > :is(a, .tile) { flex: 1; }
+  .members li > :is(a, .tile) { display: flex; align-items: center; gap: 12px; border: 1px solid #e2ded5; border-radius: 12px; padding: clamp(14px,2vw,18px) clamp(18px,3vw,28px); font: 600 16px var(--sans); transition: border-color 0.15s ease, background-color 0.15s ease; }
   .members li > a:hover, .members li > a:focus-visible { opacity: 1; border-color: var(--green); background: #fbfaf7; }
   .members .logo { flex: none; width: 54px; height: 54px; border-radius: 8px; background: var(--cream); box-shadow: inset 0 0 0 1px var(--sand-line); display: inline-flex; align-items: center; justify-content: center; overflow: hidden; font: 800 15px var(--sans); color: var(--green); }
   .members .logo::before { content: attr(data-mark); }
@@ -175,7 +175,7 @@
   @media (min-width: 900px) {
     .members { flex-direction: row; justify-content: space-evenly; align-items: stretch; gap: 16px; }
     .members li { width: auto; flex: 1 1 0; max-width: 210px; }
-    .members li > a { flex-direction: column; justify-content: flex-start; text-align: center; gap: 10px; padding: 20px 14px; line-height: 1.3; }
+    .members li > :is(a, .tile) { flex-direction: column; justify-content: flex-start; text-align: center; gap: 10px; padding: 20px 14px; line-height: 1.3; }
     .members .logo { width: 66px; height: 66px; }
   }
 
@@ -369,7 +369,7 @@
 
   <!-- ── Coalition ────────────────────────────────────── -->
   <section id="coalition" style="padding:clamp(48px,6vw,64px) clamp(20px,5vw,80px); text-align:center;">
-    <h2 style="margin:0; font:700 13px var(--sans); letter-spacing:0.12em; color:#999;">THE FOOD TRANSPARENCY COALITION</h2>
+    <h2 style="margin:0; font:700 13px var(--sans); letter-spacing:0.12em; color:#999;">THE COALITION</h2>
     <!--
       Each member links to that organization's own site.
       The little tile is a placeholder initial until we have real logo files.
@@ -379,10 +379,12 @@
     -->
     <ul class="members">
       <li><a href="https://foodisgood.com/" target="_blank" rel="noopener"><span class="logo" aria-hidden="true"><img src="/assets/logos/fig.png" alt="" width="36" height="36" loading="lazy" decoding="async"></span>Fig: Food is Good</a></li>
-      <li><a href="https://www.alphagalfoundation.org/" target="_blank" rel="noopener"><span class="logo" aria-hidden="true"><img src="/assets/logos/alphagal-foundation.webp" alt="" width="36" height="36" loading="lazy" decoding="async"></span>Alpha-gal Foundation</a></li>
-      <li><a href="https://menutrinfo.com/" target="_blank" rel="noopener"><span class="logo" aria-hidden="true"><img src="/assets/logos/menutrinfo.jpg" alt="" width="36" height="36" loading="lazy" decoding="async"></span>MenuTrinfo</a></li>
-      <li><a href="https://alphagalaction.org/" target="_blank" rel="noopener"><span class="logo" aria-hidden="true"><img src="/assets/logos/alphagal-action.png" alt="" width="36" height="36" loading="lazy" decoding="async"></span>Alpha-gal Alliance Action Fund</a></li>
       <li><a href="https://www.allergenfreecooking.com/" target="_blank" rel="noopener"><span class="logo" aria-hidden="true"><img src="/assets/logos/allergen-free-cooking.png" alt="" width="36" height="36" loading="lazy" decoding="async"></span>Allergen Free Cooking</a></li>
+      <li><a href="https://alphagalaction.org/" target="_blank" rel="noopener"><span class="logo" aria-hidden="true"><img src="/assets/logos/alphagal-action.png" alt="" width="36" height="36" loading="lazy" decoding="async"></span>Alpha-gal Alliance Action Fund</a></li>
+      <li><a href="https://www.alphagalfoundation.org/" target="_blank" rel="noopener"><span class="logo" aria-hidden="true"><img src="/assets/logos/alphagal-foundation.webp" alt="" width="36" height="36" loading="lazy" decoding="async"></span>Alpha-gal Foundation</a></li>
+      <li><span class="tile"><span class="logo" aria-hidden="true"><img src="/assets/logos/ftc-member.png" alt="" width="36" height="36" loading="lazy" decoding="async"></span>Food Transparency Coalition</span></li>
+      <li><span class="tile"><span class="logo" aria-hidden="true"><img src="/assets/logos/francoeur.png" alt="" width="36" height="36" loading="lazy" decoding="async"></span>Francoeur Law Office, PLLC</span></li>
+      <li><a href="https://menutrinfo.com/" target="_blank" rel="noopener"><span class="logo" aria-hidden="true"><img src="/assets/logos/menutrinfo.jpg" alt="" width="36" height="36" loading="lazy" decoding="async"></span>MenuTrinfo</a></li>
     </ul>
   </section>
 
