@@ -126,6 +126,7 @@
   /* Take action cards */
   .actions { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 20px; }
   .action { flex: 1 1 260px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 30px clamp(24px,3vw,32px); }
+  @media (min-width: 720px) { .actions { flex-wrap: nowrap; } .action { flex: 1 1 0; min-width: 0; } }
   .action .big { font: 900 48px/1 var(--sans); color: var(--green); }
   .action h3 { margin: 14px 0 0; font: 700 19px var(--sans); }
   .action p { margin: 8px 0 16px; font: 400 16px/1.55 var(--sans); color: #555; }
@@ -310,19 +311,25 @@
     <div class="actions">
       <div class="action">
         <div class="big" aria-hidden="true">1</div>
+        <h3>Read the petition</h3>
+        <p>See exactly what the coalition is asking the FDA to require, in the petition as it was filed.</p>
+        <a class="text-link" href="#" data-link="filing">Download &amp; read the petition →</a>
+      </div>
+      <div class="action">
+        <div class="big" aria-hidden="true">2</div>
         <h3>Comment on the petition</h3>
         <p>Tell the FDA, in your own words, why you support full ingredient disclosure. A few sentences about how hidden ingredients affect you or your family is enough.</p>
         <a class="text-link" href="#" data-link="sign">Write your comment →</a>
         <p class="guide-more"><a class="text-link" href="https://www.regulations.gov/commenting-guidance" target="_blank" rel="noopener">Read the official guidance on how to comment →</a></p>
       </div>
       <div class="action">
-        <div class="big" aria-hidden="true">2</div>
+        <div class="big" aria-hidden="true">3</div>
         <h3>Share with friends &amp; family</h3>
         <p>Send the petition to the people around you. Every comment helps show how much this matters.</p>
         <button type="button" class="text-link" data-share>Share the link</button>
       </div>
       <div class="action" hidden>
-        <div class="big" aria-hidden="true">3</div>
+        <div class="big" aria-hidden="true">4</div>
         <h3>Tell your story</h3>
         <p>Post how vague ingredients affect you and your family with <strong>#EveryIngredient</strong>.</p>
       </div>
