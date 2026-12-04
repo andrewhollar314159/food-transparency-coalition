@@ -25,5 +25,8 @@ window.SITE_CONFIG = {
   filingUrl: "/assets/petition.pdf",
 
   // The "Petition" link in the menu at the top of every page.
-  petitionUrl: "/assets/petition.pdf"
+  petitionUrl: "/assets/petition.pdf",
+
+  // The "View the FDA Docket" button at the top of the home page.
+  docketUrl: "https://www.regulations.gov/document/FDA-2026-P-14725-0001"
 };
