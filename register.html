@@ -60,21 +60,8 @@
   .btn:hover { opacity: 1; background: #333; }
   .site-footer { background: var(--night); color: #8b857a; border-top: 1px solid rgba(244,242,237,0.1); padding: 22px clamp(20px,5vw,56px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font: 400 13px var(--sans); }
   .form-card { margin-top: 32px; background: #fff; border: 1px solid #e2ded5; border-radius: 14px; overflow: hidden; }
-  .signup { padding: clamp(22px,4vw,32px); display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 16px; }
-  .signup .f { display: flex; flex-direction: column; gap: 6px; grid-column: span 6; }
-  .signup .f.city { grid-column: span 3; } .signup .f.state, .signup .f.zip { grid-column: span 3; }
-  @media (min-width: 560px) { .signup .f.half { grid-column: span 3; } .signup .f.city { grid-column: span 3; } .signup .f.state { grid-column: span 1; } .signup .f.zip { grid-column: span 2; } }
-  .signup label { font: 600 14px var(--sans); }
-  .signup label .req { color: #c62828; }
-  .signup label .hint { font-weight: 400; color: #999; }
-  .signup input { font: 400 16px var(--sans); padding: 12px 14px; border: 1px solid #cfcabf; border-radius: 8px; background: #fff; width: 100%; box-sizing: border-box; }
-  .signup input:focus { outline: 3px solid var(--green); outline-offset: 1px; border-color: var(--green); }
-  .signup .actions-row { grid-column: span 6; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
-  .signup button { font: 700 16px var(--sans); padding: 15px 34px; background: var(--ink); color: #fff; border: 0; cursor: pointer; }
-  .signup button:hover { background: #333; }
-  .signup button:disabled { background: #999; cursor: default; }
-  .signup .status { margin: 0; font: 500 15px var(--sans); }
-  .signup .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .gform { display: block; width: 100%; height: 1320px; border: 0; }
+  @media (max-width: 600px) { .gform { height: 1700px; } }
   .fine { margin-top: 18px; font: 400 14px/1.6 var(--sans); color: #777; }
   .fine a { text-decoration: underline; }
 </style>
@@ -96,20 +83,11 @@
   <h1>Get Updates</h1>
   <p class="lede">Sign up to hear from the Food Transparency Coalition about the FDA petition, comment deadlines, and other ways to help.</p>
 
-  <!-- Sign-up form. Saved by the site itself (api/register.js) into the Upstash database. -->
+  <!-- Sign-up form: an embedded Google Form. Responses go to the coalition's Google Sheet. -->
   <div class="form-card">
-    <form class="signup" id="signup" novalidate>
-      <div class="f half"><label for="su-first">First name <span class="req" aria-hidden="true">*</span></label><input id="su-first" name="first" autocomplete="given-name" required aria-required="true" maxlength="60"></div>
-      <div class="f half"><label for="su-last">Last name <span class="req" aria-hidden="true">*</span></label><input id="su-last" name="last" autocomplete="family-name" required aria-required="true" maxlength="60"></div>
-      <div class="f"><label for="su-email">Email address <span class="req" aria-hidden="true">*</span></label><input id="su-email" name="email" type="email" autocomplete="email" required aria-required="true"></div>
-      <div class="f"><label for="su-street">Street address <span class="hint">Your address helps to identify your Congressional Representatives</span></label><input id="su-street" name="street" autocomplete="street-address"></div>
-      <div class="f city"><label for="su-city">City</label><input id="su-city" name="city" autocomplete="address-level2"></div>
-      <div class="f state"><label for="su-state">State</label><input id="su-state" name="state" autocomplete="address-level1" maxlength="20"></div>
-      <div class="f zip"><label for="su-zip">ZIP code <span class="req" aria-hidden="true">*</span></label><input id="su-zip" name="zip" autocomplete="postal-code" required aria-required="true" inputmode="numeric" maxlength="10"></div>
-      <div class="hp" aria-hidden="true"><label for="su-website">Leave this empty</label><input id="su-website" name="website" tabindex="-1" autocomplete="off"></div>
-      <div class="actions-row"><button type="submit">Sign up</button><p class="status" role="status" aria-live="polite"></p></div>
-    </form>
+    <iframe class="gform" src="https://docs.google.com/forms/d/e/1FAIpQLSd9UleuxoauErKhnpaGUAmFvpL4q4TF22sRUQZkKuhFkTRLsA/viewform?embedded=true" title="Stay Informed sign-up form" loading="lazy">Loading…</iframe>
   </div>
+  <p class="fine">Form not showing? <a href="https://forms.gle/JJXyUkLu7JUmXkk47" target="_blank" rel="noopener">Open the sign-up form in a new window</a>.</p>
 
   <p class="fine">We only use your information to send coalition updates, and you can ask to be removed at any time. See our <a href="/privacy.html">Privacy Policy</a>.</p>
 </main>
@@ -127,31 +105,6 @@
     var url = (window.SITE_CONFIG || {})[a.getAttribute('data-link') + 'Url'];
     if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
   });
-  // Sign-up form: saves to the site's own sign-up list (see api/register.js)
-  (function () {
-    var form = document.getElementById('signup');
-    var status = form.querySelector('.status');
-    var btn = form.querySelector('button');
-    var endpoint = (window.SITE_CONFIG || {}).registerEndpoint;
-    if (!endpoint) { btn.disabled = true; status.textContent = 'Sign-ups are opening soon.'; return; }
-    function say(msg, color) { status.style.color = color || ''; status.textContent = msg; }
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var email = form.email;
-      if (!form.first.value.trim()) { say('Please enter your first name.', '#c62828'); form.first.focus(); return; }
-      if (!form.last.value.trim()) { say('Please enter your last name.', '#c62828'); form.last.focus(); return; }
-      if (!email.value.trim() || !email.checkValidity()) { say('Please enter a valid email address.', '#c62828'); email.focus(); return; }
-      if (!/^\d{5}(-\d{4})?$/.test(form.zip.value.trim())) { say('Please enter a 5-digit ZIP code.', '#c62828'); form.zip.focus(); return; }
-      var data = {};
-      ['first', 'last', 'email', 'street', 'city', 'state', 'zip', 'website'].forEach(function (k) { data[k] = form[k] ? form[k].value.trim() : ''; });
-      btn.disabled = true; say('Sending…');
-      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || ''); }); })
-        .then(function () { form.reset(); say('Thanks! You’re signed up for updates.', '#22a447'); })
-        .catch(function (err) { say(err.message || 'Something went wrong. Please try again.', '#c62828'); })
-        .then(function () { btn.disabled = false; });
-    });
-  })();
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 </script>
 </body>
