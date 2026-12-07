@@ -66,6 +66,7 @@
   @media (min-width: 560px) { .signup .f.half { grid-column: span 3; } .signup .f.city { grid-column: span 3; } .signup .f.state { grid-column: span 1; } .signup .f.zip { grid-column: span 2; } }
   .signup label { font: 600 14px var(--sans); }
   .signup label .req { color: #c62828; }
+  .signup label .hint { font-weight: 400; color: #999; }
   .signup input { font: 400 16px var(--sans); padding: 12px 14px; border: 1px solid #cfcabf; border-radius: 8px; background: #fff; width: 100%; box-sizing: border-box; }
   .signup input:focus { outline: 3px solid var(--green); outline-offset: 1px; border-color: var(--green); }
   .signup .actions-row { grid-column: span 6; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
@@ -100,7 +101,7 @@
       <div class="f half"><label for="su-first">First name <span class="req" aria-hidden="true">*</span></label><input id="su-first" name="first" autocomplete="given-name" required aria-required="true" maxlength="60"></div>
       <div class="f half"><label for="su-last">Last name <span class="req" aria-hidden="true">*</span></label><input id="su-last" name="last" autocomplete="family-name" required aria-required="true" maxlength="60"></div>
       <div class="f"><label for="su-email">Email address <span class="req" aria-hidden="true">*</span></label><input id="su-email" name="email" type="email" autocomplete="email" required aria-required="true"></div>
-      <div class="f"><label for="su-street">Street address</label><input id="su-street" name="street" autocomplete="street-address"></div>
+      <div class="f"><label for="su-street">Street address <span class="hint">Your address helps to identify your Congressional Representatives</span></label><input id="su-street" name="street" autocomplete="street-address"></div>
       <div class="f city"><label for="su-city">City</label><input id="su-city" name="city" autocomplete="address-level2"></div>
       <div class="f state"><label for="su-state">State</label><input id="su-state" name="state" autocomplete="address-level1" maxlength="20"></div>
       <div class="f zip"><label for="su-zip">ZIP code <span class="req" aria-hidden="true">*</span></label><input id="su-zip" name="zip" autocomplete="postal-code" required aria-required="true" inputmode="numeric" maxlength="10"></div>
