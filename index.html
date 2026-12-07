@@ -85,6 +85,8 @@
   .hidden-item { background: var(--rust-wash); border: 1px solid var(--rust-line); border-radius: 12px; padding: 14px clamp(16px,2.5vw,22px); display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; color: var(--rust-deep); }
   .hidden-item b { font: 700 17px var(--sans); }
   .hidden-item span { font: 400 14px var(--sans); }
+  .hidden-item b { color: #111; }
+  .hidden-item .risk { font-style: normal; color: #c62828; }
 
   /* Stat band */
   .stat { background: linear-gradient(rgba(15,20,64,0.9), rgba(15,20,64,0.9)), url('assets/labels-bg.jpg') center/cover; color: #f4f2ed; padding: clamp(56px,8vw,84px) clamp(24px,6vw,80px); text-align: center; }
@@ -241,15 +243,15 @@
         <div style="width:0; height:0; border-left:7px solid transparent; border-right:7px solid transparent; border-top:9px solid var(--rust);"></div>
       </div>
       <div style="width:100%; display:flex; flex-direction:column; gap:10px;">
-        <div class="hidden-item"><b>beef or pork extracts</b><span>meat-derived flavor · alpha-gal risk</span></div>
-        <div class="hidden-item"><b>castoreum</b><span>from beaver glands · not vegan, kosher, or halal</span></div>
-        <div class="hidden-item"><b>ethyl alcohol</b><span>flavor solvent · concern for alcohol-free diets</span></div>
-        <div class="hidden-item"><b>glycerin</b><span>can be animal-derived · alpha-gal risk</span></div>
-        <div class="hidden-item"><b>maltodextrin</b><span>often corn-derived · corn allergy risk</span></div>
-        <div class="hidden-item"><b>mono- and diglycerides</b><span>carriers · can be made from animal fat · alpha-gal risk</span></div>
-        <div class="hidden-item"><b>polysorbate 80</b><span>synthetic emulsifier · allowed unlisted as a carrier</span></div>
-        <div class="hidden-item"><b>propylene glycol</b><span>synthetic solvent · allowed unlisted as a carrier</span></div>
-        <div class="hidden-item"><b>triacetin</b><span>synthetic solvent · allowed unlisted as a carrier</span></div>
+        <div class="hidden-item"><b>beef or pork extracts</b><span>meat-derived flavor · <em class="risk">alpha-gal risk</em></span></div>
+        <div class="hidden-item"><b>castoreum</b><span>from beaver glands · <em class="risk">not vegan, kosher, or halal</em></span></div>
+        <div class="hidden-item"><b>ethyl alcohol</b><span>flavor solvent · <em class="risk">concern for alcohol-free diets</em></span></div>
+        <div class="hidden-item"><b>glycerin</b><span>can be animal-derived · <em class="risk">alpha-gal risk</em></span></div>
+        <div class="hidden-item"><b>maltodextrin</b><span>often corn-derived · <em class="risk">corn allergy risk</em></span></div>
+        <div class="hidden-item"><b>mono- and diglycerides</b><span>carriers · can be made from animal fat · <em class="risk">alpha-gal risk</em></span></div>
+        <div class="hidden-item"><b>polysorbate 80</b><span>synthetic emulsifier · <em class="risk">allowed unlisted as a carrier</em></span></div>
+        <div class="hidden-item"><b>propylene glycol</b><span>synthetic solvent · <em class="risk">allowed unlisted as a carrier</em></span></div>
+        <div class="hidden-item"><b>triacetin</b><span>synthetic solvent · <em class="risk">allowed unlisted as a carrier</em></span></div>
         <div style="text-align:center; font:600 15px var(--sans); color:var(--rust-deep); padding-top:4px;">…and thousands of others</div>
       </div>
     </div>
