@@ -34,6 +34,9 @@ module.exports = async function handler(req, res) {
   if (!EMAIL_RE.test(rec.email)) {
     return res.status(400).json({ ok: false, error: 'Please enter a valid email address.' });
   }
+  if (!/^\d{5}(-\d{4})?$/.test(rec.zip)) {
+    return res.status(400).json({ ok: false, error: 'Please enter a 5-digit ZIP code.' });
+  }
 
   const key = 'signup:' + rec.email;
   const now = new Date().toISOString();
