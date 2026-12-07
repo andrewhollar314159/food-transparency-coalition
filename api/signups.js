@@ -6,8 +6,8 @@
 const crypto = require('crypto');
 const { pipeline } = require('./_store');
 
-const COLS = ['name', 'email', 'street', 'city', 'state', 'zip', 'created', 'updated'];
-const HEAD = ['Name', 'Email', 'Street address', 'City', 'State', 'ZIP code', 'Signed up', 'Last updated'];
+const COLS = ['first', 'last', 'email', 'street', 'city', 'state', 'zip', 'created', 'updated'];
+const HEAD = ['First name', 'Last name', 'Email', 'Street address', 'City', 'State', 'ZIP code', 'Signed up', 'Last updated'];
 
 function sameSecret(a, b) {
   const x = crypto.createHash('sha256').update(String(a)).digest();
@@ -46,7 +46,8 @@ module.exports = async function handler(req, res) {
     if (emails && emails.length) {
       const results = await pipeline(emails.map((e) => ['HMGET', 'signup:' + e].concat(COLS)));
       rows = results.map((vals) => vals || []);
-      rows.sort((a, b) => String(a[6] || '').localeCompare(String(b[6] || '')));
+      const created = COLS.indexOf('created');
+      rows.sort((a, b) => String(a[created] || '').localeCompare(String(b[created] || '')));
     }
   } catch (e) {
     console.error('export failed:', e.message);

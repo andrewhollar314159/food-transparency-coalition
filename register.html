@@ -63,7 +63,7 @@
   .signup { padding: clamp(22px,4vw,32px); display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 16px; }
   .signup .f { display: flex; flex-direction: column; gap: 6px; grid-column: span 6; }
   .signup .f.city { grid-column: span 3; } .signup .f.state, .signup .f.zip { grid-column: span 3; }
-  @media (min-width: 560px) { .signup .f.city { grid-column: span 3; } .signup .f.state { grid-column: span 1; } .signup .f.zip { grid-column: span 2; } }
+  @media (min-width: 560px) { .signup .f.half { grid-column: span 3; } .signup .f.city { grid-column: span 3; } .signup .f.state { grid-column: span 1; } .signup .f.zip { grid-column: span 2; } }
   .signup label { font: 600 14px var(--sans); }
   .signup label .req { color: #c62828; }
   .signup input { font: 400 16px var(--sans); padding: 12px 14px; border: 1px solid #cfcabf; border-radius: 8px; background: #fff; width: 100%; box-sizing: border-box; }
@@ -97,7 +97,8 @@
   <!-- Sign-up form. Saved by the site itself (api/register.js) into the Upstash database. -->
   <div class="form-card">
     <form class="signup" id="signup" novalidate>
-      <div class="f"><label for="su-name">First and last name</label><input id="su-name" name="name" autocomplete="name"></div>
+      <div class="f half"><label for="su-first">First name <span class="req" aria-hidden="true">*</span></label><input id="su-first" name="first" autocomplete="given-name" required aria-required="true" maxlength="60"></div>
+      <div class="f half"><label for="su-last">Last name <span class="req" aria-hidden="true">*</span></label><input id="su-last" name="last" autocomplete="family-name" required aria-required="true" maxlength="60"></div>
       <div class="f"><label for="su-email">Email address <span class="req" aria-hidden="true">*</span></label><input id="su-email" name="email" type="email" autocomplete="email" required aria-required="true"></div>
       <div class="f"><label for="su-street">Street address</label><input id="su-street" name="street" autocomplete="street-address"></div>
       <div class="f city"><label for="su-city">City</label><input id="su-city" name="city" autocomplete="address-level2"></div>
@@ -135,9 +136,11 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var email = form.email;
+      if (!form.first.value.trim()) { say('Please enter your first name.', '#c62828'); form.first.focus(); return; }
+      if (!form.last.value.trim()) { say('Please enter your last name.', '#c62828'); form.last.focus(); return; }
       if (!email.value.trim() || !email.checkValidity()) { say('Please enter a valid email address.', '#c62828'); email.focus(); return; }
       var data = {};
-      ['name', 'email', 'street', 'city', 'state', 'zip', 'website'].forEach(function (k) { data[k] = form[k] ? form[k].value.trim() : ''; });
+      ['first', 'last', 'email', 'street', 'city', 'state', 'zip', 'website'].forEach(function (k) { data[k] = form[k] ? form[k].value.trim() : ''; });
       btn.disabled = true; say('Sending…');
       fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || ''); }); })

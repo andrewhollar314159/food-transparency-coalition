@@ -4,7 +4,7 @@
 
 const { pipeline } = require('./_store');
 
-const FIELDS = { name: 120, email: 254, street: 200, city: 100, state: 40, zip: 12 };
+const FIELDS = { first: 60, last: 60, email: 254, street: 200, city: 100, state: 40, zip: 12 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function clean(v, max) {
@@ -29,6 +29,8 @@ module.exports = async function handler(req, res) {
   for (const k of Object.keys(FIELDS)) rec[k] = clean(body[k], FIELDS[k]);
   rec.email = rec.email.toLowerCase();
 
+  if (!rec.first) return res.status(400).json({ ok: false, error: 'Please enter your first name.' });
+  if (!rec.last) return res.status(400).json({ ok: false, error: 'Please enter your last name.' });
   if (!EMAIL_RE.test(rec.email)) {
     return res.status(400).json({ ok: false, error: 'Please enter a valid email address.' });
   }
