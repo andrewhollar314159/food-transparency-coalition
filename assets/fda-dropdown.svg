@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 206" width="340" height="206" font-family="'Source Sans Pro','Helvetica Neue',Arial,sans-serif">
+  <!-- A picture (not a working control) of the FDA form's "What is your comment about?" dropdown,
+       opened, with Individual Consumer selected and circled. Used on the home page, step 2. -->
+  <defs>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".18"/></filter>
+  </defs>
+  <rect width="340" height="206" fill="#fff"/>
+  <text x="8" y="22" font-size="16" font-weight="700" fill="#1b1b1b">What is your comment about? <tspan fill="#b50909">*</tspan></text>
+  <rect x="8.5" y="32.5" width="262" height="34" fill="#fff" stroke="#565c65"/>
+  <text x="17" y="55" font-size="15" fill="#1b1b1b">Select a Comment Category</text>
+  <path d="M252 46l6 7 6-7" fill="none" stroke="#1b1b1b" stroke-width="2"/>
+  <g filter="url(#sh)"><rect x="8.5" y="68.5" width="262" height="136" fill="#fff" stroke="#9aa0a8"/></g>
+  <g font-size="15" fill="#333">
+    <text x="17" y="92">Health Care Association</text>
+    <text x="17" y="122">Health Professional</text>
+    <rect x="9" y="131" width="261" height="30" fill="#1967d2"/>
+    <text x="17" y="152" fill="#fff" font-weight="700">Individual Consumer</text>
+    <text x="17" y="182">International Association</text>
+  </g>
+  <rect x="9" y="170" width="261" height="34" fill="url(#fade)"/>
+  <!-- hand-drawn marker circle + note -->
+  <path d="M12 132 C 46 120, 170 118, 194 136 C 214 152, 174 172, 104 174 C 50 175, 2 168, 4 150 C 6 137, 32 127, 72 124" fill="none" stroke="#e0322b" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M300 136 C 270 138, 236 142, 206 148" fill="none" stroke="#e0322b" stroke-width="3" stroke-linecap="round"/>
+  <path d="M218 139 L 204 149 L 219 154" fill="none" stroke="#e0322b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-size="19" font-weight="700" fill="#e0322b" font-family="'Marker Felt','Comic Sans MS','Segoe Print',cursive"><text x="284" y="106">Pick</text><text x="288" y="125">this</text></g>
+</svg>

@@ -16,6 +16,10 @@ window.SITE_CONFIG = {
   // Leave false until the petition is posted, then switch to true.
   showPetition: true,
 
+  // The site's public address. The "Copy link" boxes always copy and show this,
+  // so a preview or test copy of the site never hands out its own address.
+  siteUrl: "https://www.foodtransparency.org/",
+
   // The "Comment" page for the petition document, e.g.
   // "https://www.regulations.gov/commenton/FDA-2026-P-1234-0001"
   signUrl: "https://www.regulations.gov/commenton/FDA-2026-P-14725-0001",
