@@ -224,7 +224,6 @@
   .key b { color: var(--ink); }
   .key { margin-top: 18px; }
   .snap { margin: 14px 0 6px; max-width: 380px; padding: 6px 6px 0; background: #fff; border: 1px solid #ddd; box-shadow: 0 8px 22px rgba(15,20,64,.16); transform: rotate(-1.2deg); pointer-events: none; user-select: none; }
-  @media (max-width: 520px) { .snap { margin-left: -30px; } }
   .snap img { display: block; width: 100%; height: auto; }
   .snap figcaption { padding: 6px 2px 8px; font: 400 12px var(--sans); color: #888; }
   .key small { display: block; margin-top: 2px; font-size: 14px; color: #777; }
@@ -237,7 +236,22 @@
   .copylink-btn:hover { background: #dde8f8; }
   .copylink-btn.done { background: #1d7a3a; color: #fff; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .cstep.now { border: 2px solid var(--rust); }
+  .openers { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .orow { display: contents; }
+  @media (max-width: 760px) {
+    .openers { display: block; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * clamp(16px,3.5vw,34px)); -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); }
+    .openers::-webkit-scrollbar { display: none; }
+    .orow { display: flex; gap: 8px; width: max-content; padding-right: 40px; }
+    .orow + .orow { margin-top: 8px; }
+    .openers .chip { white-space: nowrap; }
+  }
+  .cstep > p.draft-status { margin: 12px 0 0; font: 600 14px/1.5 var(--sans); color: #1d7a3a; }
+  .cstep > p.draft-error { margin: 8px 0 0; font: 700 15px/1.45 var(--sans); color: #c62828; }
+  .draft-error[hidden] { display: none; }
+  .draft.error { border-color: #c62828; box-shadow: 0 0 0 3px #fde8e8; }
+  #send .key { margin-top: 18px; }
+  #send .go { margin-top: 18px; }
+  #send .go-next { margin-top: 14px; }
 </style>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -379,36 +393,44 @@
 
     <ol class="csteps">
       <li class="cstep" id="write">
-        <div class="cstep-head"><span class="n" aria-hidden="true">1</span><h3>Finish the sentence, then copy it</h3></div>
-        <p>We started it for you. Finish it in your own words: why does knowing every ingredient matter to you?</p>
+        <div class="cstep-head"><span class="n" aria-hidden="true">1</span><h3>Finish the sentence</h3></div>
+        <p>We started it for you. Why does knowing every ingredient matter to you?</p>
         <label class="sr-only" for="draft">Your comment</label>
-        <textarea id="draft" class="draft" maxlength="5000" rows="4"></textarea>
-        <div class="draft-meta"><span>Saved on this device as you type</span><span><span data-count>0</span> / 5,000</span></div>
-        <div class="chips">
-          <span class="chips-label">Or start a different way:</span>
-          <button type="button" class="chip" aria-pressed="false" data-start="I react to certain foods, and ">I react to certain foods, and…</button>
-          <button type="button" class="chip" aria-pressed="false" data-start="My child reacts to certain foods, and ">My child reacts to certain foods, and…</button>
-          <button type="button" class="chip" aria-pressed="false" data-start="I have alpha-gal syndrome, and ">I have alpha-gal syndrome, and…</button>
-          <button type="button" class="chip" aria-pressed="false" data-start="I keep a religious diet, and ">I keep a religious diet, and…</button>
-          <button type="button" class="chip" aria-pressed="false" data-start="I don’t eat animal products, and ">I don’t eat animal products, and…</button>
-          <button type="button" class="chip" aria-pressed="false" data-start="I want to know what I’m feeding my family because ">I want to know what I’m feeding my family because…</button>
+        <textarea id="draft" class="draft" maxlength="5000" rows="3" aria-describedby="draft-error"></textarea>
+        <p class="draft-error" id="draft-error" data-draft-error hidden>Finish the sentence first. A few words in your own voice is enough.</p>
+        <div class="openers" role="group" aria-label="Other ways to start">
+          <div class="orow">
+            <button type="button" class="chip" aria-pressed="false" data-start="Someone in my family reacts to certain foods, and ">Someone in my family reacts to certain foods, and…</button>
+            <button type="button" class="chip" aria-pressed="false" data-start="I just want to know what I’m eating because ">I just want to know what I’m eating because…</button>
+            <button type="button" class="chip" aria-pressed="false" data-start="My child reacts to certain foods, and ">My child reacts to certain foods, and…</button>
+            <button type="button" class="chip" aria-pressed="false" data-start="I keep a religious diet, and ">I keep a religious diet, and…</button>
+          </div>
+          <div class="orow">
+            <button type="button" class="chip" aria-pressed="false" data-start="I react to certain foods, and ">I react to certain foods, and…</button>
+            <button type="button" class="chip" aria-pressed="false" data-start="I want to know what I’m feeding my family because ">I want to know what I’m feeding my family because…</button>
+            <button type="button" class="chip" aria-pressed="false" data-start="I have alpha-gal syndrome, and ">I have alpha-gal syndrome, and…</button>
+            <button type="button" class="chip" aria-pressed="false" data-start="I don’t eat animal products, and ">I don’t eat animal products, and…</button>
+          </div>
         </div>
-        <div class="go">
-          <a class="btn btn-big" href="#" data-link="sign" data-copy-open>Copy &amp; open the FDA form</a>
-          <p class="go-status" data-go-status hidden></p>
-          <p class="go-next">Opens the FDA’s form in a new tab. Paste it there, then follow step 2.</p>
-        </div>
+        <p class="draft-status" data-draft-status>✓ Saved as you type. Next, one thing to know about the FDA’s form.</p>
       </li>
 
       <li class="cstep" id="fda-form">
-        <div class="cstep-head"><span class="n" aria-hidden="true">2</span><h3>On the FDA’s form</h3></div>
+        <div class="cstep-head"><span class="n" aria-hidden="true">2</span><h3>Know the one confusing box</h3></div>
+        <p>The FDA form asks <b>“What is your comment about?”</b> It means who you are. Pick <b>Individual Consumer</b>.</p>
+        <figure class="snap"><img src="assets/fda-dropdown.svg?v=3" width="340" height="206" alt="The FDA form’s dropdown, opened, with Individual Consumer circled." loading="lazy" decoding="async"><figcaption>What it looks like on the FDA’s form</figcaption></figure>
+      </li>
+
+      <li class="cstep" id="send">
+        <div class="cstep-head"><span class="n" aria-hidden="true">3</span><h3>Copy it and finish on the FDA’s form</h3></div>
+        <div class="go">
+          <a class="btn btn-big" href="#" data-link="sign" data-copy-open>Copy &amp; open the FDA form</a>
+          <p class="go-status" data-go-status hidden></p>
+        </div>
         <ol class="key">
-          <li><b>Paste</b> your comment into the Comment box.<small>On a phone: press and hold in the box, then tap Paste.</small></li>
-          <li>Under <b>“What is your comment about?”</b> pick <b>Individual Consumer</b>. It’s asking who you are, not your topic.
-            <figure class="snap"><img src="assets/fda-dropdown.svg?v=3" width="340" height="206" alt="The FDA form’s dropdown, opened, with Individual Consumer circled." loading="lazy" decoding="async"><figcaption>What it looks like on the FDA’s form</figcaption></figure>
-          </li>
-          <li>Under “Tell us about yourself,” pick <b>An Individual</b> and type your name.<small>Anonymous works too, but you won’t get an email receipt.</small></li>
-          <li>Tick “I’m not a robot” and press <b>Submit Comment</b>.<small>Everything else on the form is optional.</small></li>
+          <li><b>Paste</b> into the Comment box.<small>On a phone: press and hold in the box, then tap Paste.</small></li>
+          <li>Pick <b>Individual Consumer</b>.</li>
+          <li>Fill in the rest and press <b>Submit Comment</b>.</li>
         </ol>
       </li>
     </ol>
@@ -594,9 +616,7 @@
 
   // "Copy & open the FDA form": copy the comment; the link itself opens the form in a new tab.
   // If they haven't finished the sentence yet, stay here and ask them to (no half-sentence comments).
-  // After copying, this tab shows step 2, so it's waiting when they switch back.
   var goStatus = document.querySelector('[data-go-status]');
-  var formStep = document.getElementById('fda-form');
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
     var ta = document.createElement('textarea');
@@ -606,22 +626,21 @@
     document.body.removeChild(ta);
     return ok ? Promise.resolve() : Promise.reject();
   }
-  function showStep2() {
-    if (!formStep) return;
-    formStep.classList.add('now');
-    setTimeout(function () { formStep.scrollIntoView({ block: 'start' }); }, 300);
-  }
+  var draftError = document.querySelector('[data-draft-error]');
+  if (draft && draftError) draft.addEventListener('input', function () { draftError.hidden = true; draft.classList.remove('error'); });
   document.querySelectorAll('[data-copy-open]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       if (!cfg.signUrl || !goStatus || !draft) return;
       var text = draft.value.trim();
-      var added = draft.value.indexOf(start) === 0 ? draft.value.slice(start.length).trim() : text;
+      // Unfinished = nothing typed beyond the starter we put in (any added word is enough).
       goStatus.hidden = false;
-      if (added.length < 3) {
+      if (!text || text === start.trim()) {
         e.preventDefault();
-        goStatus.style.color = 'var(--rust-deep)';
+        goStatus.hidden = true;
         track('unfinished-comment');
-        goStatus.textContent = 'Finish the sentence first. A few words in your own voice is enough.';
+        if (draftError) draftError.hidden = false;
+        draft.classList.add('error');
+        document.getElementById('write').scrollIntoView({ block: 'start' });
         caretToEnd();
         return;
       }
@@ -629,7 +648,6 @@
         goStatus.style.color = '';
         track('copy-comment');
         goStatus.textContent = '✓ Copied. Paste it into the Comment box on the FDA’s form.';
-        showStep2();
       }, function () {
         goStatus.style.color = 'var(--rust-deep)';
         track('open-form-without-copy');
