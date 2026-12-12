@@ -199,10 +199,14 @@
   .how b { color: var(--ink); }
   .comment { background: #f2f6fd; border-top: 1px solid #dbe5f5; border-bottom: 1px solid #dbe5f5; }
   .comment .h2 { max-width: 760px; }
-  .updates-card { margin-top: 28px; max-width: 760px; background: #fff; border: 1px solid #e2ded5; border-radius: 14px; overflow: hidden; }
+  .updates { padding: clamp(22px,3vw,30px) clamp(20px,5.5vw,80px); }
+  .updates-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; max-width: 760px; }
+  .updates-text { margin: 6px 0 0; font: 400 16px/1.5 var(--sans); color: #444; }
+  .updates-btn { padding: 13px 26px; font-size: 15px; border: 0; cursor: pointer; }
+  .updates-card { margin-top: 18px; max-width: 760px; background: #fff; border: 1px solid #e2ded5; border-radius: 14px; overflow: hidden; }
   .updates-card iframe { display: block; width: 100%; height: 1560px; border: 0; }
   @media (max-width: 600px) { .updates-card iframe { height: 1900px; } }
-  .updates-fine { margin: 16px 0 0; max-width: 760px; font: 400 14px/1.6 var(--sans); color: #777; }
+  .updates-fine { margin: 10px 0 0; max-width: 760px; font: 400 13px/1.5 var(--sans); color: #777; }
   .updates-fine a { text-decoration: underline; }
   .csteps { margin: 28px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px; max-width: 920px; }
   .cstep { background: #fff; border: 1px solid #dbe5f5; border-radius: 14px; padding: clamp(20px,3.5vw,32px) clamp(16px,3.5vw,34px); min-width: 0; }
@@ -449,15 +453,21 @@
   </section>
 
   <!-- ── Stay informed: sign-up form (embedded Google Form; responses go to the coalition's Google Sheet) ── -->
-  <section class="section cream" id="stay-informed">
-    <p class="eyebrow">STAY INFORMED</p>
-    <h2 class="h2">Get updates.</h2>
-    <p class="lede" style="margin:16px 0 0; max-width:720px;">Sign up to hear from the Food Transparency Coalition about the FDA petition, comment deadlines, and other ways to help.</p>
-    <div class="updates-card">
-      <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSd9UleuxoauErKhnpaGUAmFvpL4q4TF22sRUQZkKuhFkTRLsA/viewform?embedded=true" title="Stay Informed sign-up form" loading="lazy">Loading…</iframe>
+  <section class="cream updates" id="stay-informed">
+    <div class="updates-row">
+      <div>
+        <p class="eyebrow">STAY INFORMED</p>
+        <p class="updates-text">Get updates on the petition, comment deadlines, and other ways to help.</p>
+      </div>
+      <button type="button" class="btn updates-btn" aria-expanded="false" aria-controls="updates-form" data-updates-toggle>Sign up for updates</button>
     </div>
-    <p class="updates-fine">Form not showing? <a href="https://forms.gle/JJXyUkLu7JUmXkk47" target="_blank" rel="noopener">Open the sign-up form in a new window</a>.</p>
-    <p class="updates-fine">We only use your information to send coalition updates, and you can ask to be removed at any time. See our <a href="/privacy.html">Privacy Policy</a>.</p>
+    <div id="updates-form" hidden>
+      <div class="updates-card">
+        <iframe data-src="https://docs.google.com/forms/d/e/1FAIpQLSd9UleuxoauErKhnpaGUAmFvpL4q4TF22sRUQZkKuhFkTRLsA/viewform?embedded=true" title="Stay Informed sign-up form">Loading…</iframe>
+      </div>
+      <p class="updates-fine">Form not showing? <a href="https://forms.gle/JJXyUkLu7JUmXkk47" target="_blank" rel="noopener">Open it in a new window</a>.</p>
+    </div>
+    <p class="updates-fine">We only use your information to send coalition updates. <a href="/privacy.html">Privacy Policy</a></p>
   </section>
 
   <!-- ── Stories ──────────────────────────────────────── -->
@@ -706,6 +716,29 @@
 
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();
+</script>
+<script>
+  // Stay Informed: show the sign-up form only when asked, so the section stays compact.
+  (function () {
+    var btn = document.querySelector('[data-updates-toggle]');
+    if (!btn) return;
+    var box = document.getElementById('updates-form');
+    var frame = box.querySelector('iframe');
+    function open() {
+      if (!frame.src) {
+        // Keep the top of the form in view once it loads (the embed can pull the page down).
+        frame.addEventListener('load', function () { setTimeout(function () { box.scrollIntoView({ block: 'start' }); }, 300); }, { once: true });
+        frame.src = frame.getAttribute('data-src');
+      }
+      box.hidden = false; btn.setAttribute('aria-expanded', 'true'); btn.textContent = 'Hide the form';
+    }
+    btn.addEventListener('click', function () {
+      if (box.hidden) open();
+      else { box.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'Sign up for updates'; }
+    });
+    if (location.hash === '#stay-informed') open();
+    window.addEventListener('hashchange', function () { if (location.hash === '#stay-informed') open(); });
+  })();
 </script>
 </body>
 </html>
