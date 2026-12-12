@@ -34,7 +34,7 @@ window.SITE_CONFIG = {
   // The "View the FDA Docket" button at the top of the home page.
   docketUrl: "https://www.regulations.gov/document/FDA-2026-P-14725-0001",
 
-  // The sign-up form on the Get Updates page (register.html) saves to the
+  // The sign-up form on the Stay Informed section of the home page (index.html) saves to the
   // site's own list through api/register.js. Set to "/api/register" once the
   // Upstash database is connected in Vercel; leave blank to show
   // "Sign-ups are opening soon."

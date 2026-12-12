@@ -199,6 +199,11 @@
   .how b { color: var(--ink); }
   .comment { background: #f2f6fd; border-top: 1px solid #dbe5f5; border-bottom: 1px solid #dbe5f5; }
   .comment .h2 { max-width: 760px; }
+  .updates-card { margin-top: 28px; max-width: 760px; background: #fff; border: 1px solid #e2ded5; border-radius: 14px; overflow: hidden; }
+  .updates-card iframe { display: block; width: 100%; height: 1560px; border: 0; }
+  @media (max-width: 600px) { .updates-card iframe { height: 1900px; } }
+  .updates-fine { margin: 16px 0 0; max-width: 760px; font: 400 14px/1.6 var(--sans); color: #777; }
+  .updates-fine a { text-decoration: underline; }
   .csteps { margin: 28px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px; max-width: 920px; }
   .cstep { background: #fff; border: 1px solid #dbe5f5; border-radius: 14px; padding: clamp(20px,3.5vw,32px) clamp(16px,3.5vw,34px); min-width: 0; }
   .cstep-head { display: flex; align-items: center; gap: 14px; }
@@ -266,7 +271,7 @@
     <a href="/">Home</a>
     <a href="#the-petition" data-link="petition">Petition</a>
     <a href="/about.html">About Us</a>
-    <a href="/register.html">Stay Informed</a>
+    <a href="#stay-informed">Stay Informed</a>
     <a href="#comment" style="font-weight:700;">Sign the petition</a>
   </nav>
 </header>
@@ -441,6 +446,18 @@
 
     <p class="after"><b>Signed? Pass it on.</b> Every comment counts, so send this page to someone who cares what’s in their food.</p>
     <div class="copylink"><span class="copylink-url" data-site-url>foodtransparency.org</span><button type="button" class="copylink-btn" data-copy-link><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Copy link</span></button></div>
+  </section>
+
+  <!-- ── Stay informed: sign-up form (embedded Google Form; responses go to the coalition's Google Sheet) ── -->
+  <section class="section cream" id="stay-informed">
+    <p class="eyebrow">STAY INFORMED</p>
+    <h2 class="h2">Get updates.</h2>
+    <p class="lede" style="margin:16px 0 0; max-width:720px;">Sign up to hear from the Food Transparency Coalition about the FDA petition, comment deadlines, and other ways to help.</p>
+    <div class="updates-card">
+      <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSd9UleuxoauErKhnpaGUAmFvpL4q4TF22sRUQZkKuhFkTRLsA/viewform?embedded=true" title="Stay Informed sign-up form" loading="lazy">Loading…</iframe>
+    </div>
+    <p class="updates-fine">Form not showing? <a href="https://forms.gle/JJXyUkLu7JUmXkk47" target="_blank" rel="noopener">Open the sign-up form in a new window</a>.</p>
+    <p class="updates-fine">We only use your information to send coalition updates, and you can ask to be removed at any time. See our <a href="/privacy.html">Privacy Policy</a>.</p>
   </section>
 
   <!-- ── Stories ──────────────────────────────────────── -->
