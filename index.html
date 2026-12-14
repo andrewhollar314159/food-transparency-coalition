@@ -83,11 +83,16 @@
   .checks li { display: flex; gap: 12px; }
   .checks li::before { content: "✓"; color: var(--green); font-weight: 700; }
   .cta-note { margin: 12px 0 0; font: 400 13px var(--sans); color: #888; }
-  .hidden-item { background: var(--rust-wash); border: 1px solid var(--rust-line); border-radius: 12px; padding: 14px clamp(16px,2.5vw,22px); display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; color: var(--rust-deep); }
-  .hidden-item b { font: 700 17px var(--sans); }
-  .hidden-item span { font: 400 14px var(--sans); }
-  .hidden-item b { color: #111; }
-  .hidden-item .risk { font-style: normal; color: #c62828; }
+  .hide-list { width: 100%; box-sizing: border-box; background: #fff; border: 1px solid var(--rust-line); border-radius: 14px; overflow: hidden; }
+  .hide-list details + details { border-top: 1px solid #eef0f4; }
+  .hide-list summary { list-style: none; display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 10px 16px; cursor: pointer; }
+  .hide-list summary::-webkit-details-marker { display: none; }
+  .hide-list summary b { flex: 1; min-width: 0; font: 700 16px/1.3 var(--sans); color: #111; }
+  .hide-tag { flex: none; font: 600 12px var(--sans); color: #c62828; background: #fdecea; border-radius: 100px; padding: 3px 9px; }
+  .hide-list summary::after { content: "+"; flex: none; width: 16px; text-align: center; font: 700 18px var(--sans); color: var(--rust-deep); }
+  .hide-list details[open] summary::after { content: "−"; }
+  .hide-list details p { margin: 0; padding: 0 16px 14px; font: 400 14px/1.5 var(--sans); color: #555; }
+  .hide-list details p em { font-style: normal; font-weight: 600; color: #c62828; }
 
   /* Stat band */
   .stat { background: linear-gradient(rgba(15,20,64,0.9), rgba(15,20,64,0.9)), url('assets/labels-bg.jpg') center/cover; color: #f4f2ed; padding: clamp(56px,8vw,84px) clamp(24px,6vw,80px); text-align: center; }
@@ -197,6 +202,10 @@
   .btn-big:hover { background: var(--rust-deep); }
   .how { margin: 0; max-width: 440px; font: 400 15px/1.5 var(--sans); color: #555; }
   .how b { color: var(--ink); }
+  .direct { margin: 0; font: 400 15px/1.5 var(--sans); color: #555; }
+  .direct a { font-weight: 700; color: var(--ink); border-bottom: 2px solid var(--rust-line); }
+  .direct-dark { margin-top: 22px; color: #b9b3a6; }
+  .direct-dark a { color: #fff; border-bottom-color: rgba(255,255,255,.4); }
   .comment { background: #f2f6fd; border-top: 1px solid #dbe5f5; border-bottom: 1px solid #dbe5f5; }
   .comment .h2 { max-width: 760px; }
   .updates { padding: clamp(22px,3vw,30px) clamp(20px,5.5vw,80px); }
@@ -276,7 +285,7 @@
     <a href="#the-petition" data-link="petition">Petition</a>
     <a href="/about.html">About Us</a>
     <a href="#stay-informed">Stay Informed</a>
-    <a href="#comment" style="font-weight:700;">Sign the petition</a>
+    <a href="#comment" style="font-weight:700;">How to sign</a>
   </nav>
 </header>
 
@@ -293,12 +302,13 @@
       </ul>
       <div class="hero-cta" data-petition hidden>
         <a class="hero-read" href="#" data-link="filing">Read the full petition (PDF) →</a>
-        <a class="btn btn-big" href="#comment">Sign the petition</a>
+        <a class="btn btn-big" href="#comment">Sign the petition in 3 steps ↓</a>
         <p class="how"><b>How signing works:</b> the FDA counts public comments, not signatures. We’ll help you leave a short one on its official site. About 2 minutes.</p>
+        <p class="direct">Already know how? <a href="#" data-link="sign" data-direct>Go straight to the FDA form ↗</a></p>
       </div>
     </div>
 
-    <div style="flex:1 1 320px; display:flex; flex-direction:column; align-items:center; min-width:0;" role="img" aria-label="Illustration: today’s label says “natural flavors,” “spices,” and “color added,” which can legally hide ingredients like beef or pork extracts, BHA, bone char, bovine or porcine gelatin, clam extract, ethyl alcohol, maltodextrin, mustard flour / ground mustard seed, polysorbate 80, and titanium dioxide.">
+    <div style="flex:1 1 320px; display:flex; flex-direction:column; align-items:center; min-width:0;">
       <div style="width:100%; box-sizing:border-box; background:#fff; border:1.5px solid #e2ded5; border-radius:14px; padding:22px clamp(18px,3vw,28px);">
         <div style="font:700 12px var(--sans); letter-spacing:0.12em; color:#999;">TODAY’S LABEL</div>
         <div style="margin-top:10px; font:400 clamp(16px,2vw,19px)/1.7 'IBM Plex Mono',monospace; color:#333;">…sugar, citric acid, <span style="background:var(--rust-wash); border-bottom:3px solid var(--rust); padding:1px 6px; white-space:nowrap;">natural flavors</span>, <span style="background:var(--rust-wash); border-bottom:3px solid var(--rust); padding:1px 6px; white-space:nowrap;">spices</span>, <span style="background:var(--rust-wash); border-bottom:3px solid var(--rust); padding:1px 6px; white-space:nowrap;">color added</span>, salt…</div>
@@ -309,20 +319,74 @@
         <div style="width:2px; height:18px; background:var(--rust);"></div>
         <div style="width:0; height:0; border-left:7px solid transparent; border-right:7px solid transparent; border-top:9px solid var(--rust);"></div>
       </div>
-      <div style="width:100%; display:flex; flex-direction:column; gap:10px;">
-        <div class="hidden-item"><b>beef or pork extracts</b><span>meat-derived ingredients in natural flavors · <em class="risk">alpha-gal risk; vegan, vegetarian, and religious dietary concerns</em></span></div>
-        <div class="hidden-item"><b>BHA (butylated hydroxyanisole)</b><span>synthetic preservative · can be carried in unlisted within flavor oils and fats · <em class="risk">listed as reasonably anticipated to be a human carcinogen; under FDA safety review since 2026</em></span></div>
-        <div class="hidden-item"><b>bone char</b><span>animal-bone filtration material used in refining some cane sugars · <em class="risk">vegan, vegetarian, and religious sourcing concerns</em></span></div>
-        <div class="hidden-item"><b>bovine or porcine gelatin</b><span>processing aid used to clarify juices · <em class="risk">alpha-gal concern; vegan, vegetarian, and religious dietary concerns</em></span></div>
-        <div class="hidden-item"><b>clam extract</b><span>mollusk-derived flavor · can be included under “natural flavor” · <em class="risk">clam allergy concern; vegan, vegetarian, and religious dietary concerns</em></span></div>
-        <div class="hidden-item"><b>ethyl alcohol</b><span>solvent within flavor preparations · <em class="risk">concern for alcohol-free diets, including religious dietary restrictions</em></span></div>
-        <div class="hidden-item"><b>maltodextrin</b><span>often corn-derived · carrier within flavor or coloring preparations · <em class="risk">concern for people avoiding corn</em></span></div>
-        <div class="hidden-item"><b>mustard flour / ground mustard seed</b><span>seasoning · can be included under “spices” · <em class="risk">mustard allergy concern</em></span></div>
-        <div class="hidden-item"><b>polysorbate 80</b><span>synthetic emulsifier within flavor or coloring preparations · <em class="risk">concern for people avoiding synthetic emulsifiers; sourcing may matter for vegan, vegetarian, and religious diets</em></span></div>
-        <div class="hidden-item"><b>titanium dioxide</b><span>white coloring · can be included under “color added” or “artificial color” · <em class="risk">concern for people avoiding artificial colorings</em></span></div>
-        <div style="text-align:center; font:600 15px var(--sans); color:var(--rust-deep); padding-top:4px;">…and thousands of others</div>
-      </div>
+      <div class="hide-list">
+          <details open><summary><b>Beef or pork extracts</b><span class="hide-tag">Alpha-gal</span></summary><p>Hides in “natural flavors” · <em>Alpha-gal · Vegan · Religious diets</em></p></details>
+          <details><summary><b>BHA</b><span class="hide-tag">Carcinogen concern</span></summary><p>Hides in flavor oils and fats · <em>Listed as reasonably anticipated to be a human carcinogen · Under FDA safety review</em></p></details>
+          <details><summary><b>Bone char</b><span class="hide-tag">Vegan</span></summary><p>Used to refine some cane sugar, never listed · <em>Vegan · Vegetarian · Religious diets</em></p></details>
+          <details><summary><b>Bovine or porcine gelatin</b><span class="hide-tag">Alpha-gal</span></summary><p>Used to clarify juices, never listed · <em>Alpha-gal · Vegan · Religious diets</em></p></details>
+          <details><summary><b>Clam extract</b><span class="hide-tag">Clam allergy</span></summary><p>Hides in “natural flavor” · <em>Clam allergy · Vegan · Religious diets</em></p></details>
+          <details><summary><b>Ethyl alcohol</b><span class="hide-tag">Alcohol-free</span></summary><p>Hides in flavor solvents · <em>Alcohol-free and religious diets</em></p></details>
+          <details><summary><b>Maltodextrin</b><span class="hide-tag">Corn</span></summary><p>Hides in flavor and color carriers · <em>People avoiding corn</em></p></details>
+          <details><summary><b>Mustard flour</b><span class="hide-tag">Mustard allergy</span></summary><p>Hides in “spices” · <em>Mustard allergy</em></p></details>
+          <details><summary><b>Polysorbate 80</b><span class="hide-tag">Additive</span></summary><p>Hides in flavors and colorings · <em>People avoiding emulsifiers · Sourcing matters for vegan and religious diets</em></p></details>
+          <details><summary><b>Titanium dioxide</b><span class="hide-tag">Artificial color</span></summary><p>Hides in “color added” · <em>People avoiding artificial colors</em></p></details>
+        </div>
+        <div style="text-align:center; font:600 15px var(--sans); color:var(--rust-deep); padding-top:12px;">…and thousands of others</div>
     </div>
+  </section>
+
+  <!-- ── Sign = comment: the one thing we want visitors to do ── -->
+  <section class="section comment" id="comment" data-petition hidden>
+    <p class="eyebrow">SIGN THE PETITION</p>
+    <h2 class="h2">Your comment is your signature.</h2>
+    <p class="lede" style="margin:16px 0 0; max-width:720px;">The FDA doesn’t take signatures on petitions. It takes public comments, and each one goes on the official record it reviews before deciding. We’ll start yours. You finish it.</p>
+
+    <ol class="csteps">
+      <li class="cstep" id="write">
+        <div class="cstep-head"><span class="n" aria-hidden="true">1</span><h3>Finish the sentence</h3></div>
+        <p>We started it for you. Why does knowing every ingredient matter to you?</p>
+        <label class="sr-only" for="draft">Your comment</label>
+        <textarea id="draft" class="draft" maxlength="5000" rows="3" aria-describedby="draft-error"></textarea>
+        <p class="draft-error" id="draft-error" data-draft-error hidden>Finish the sentence first. A few words in your own voice is enough.</p>
+        <div class="openers" role="group" aria-label="Other ways to start">
+          <div class="orow">
+            <button type="button" class="chip" aria-pressed="false" data-start="Someone in my family reacts to certain foods, and ">Someone in my family reacts to certain foods, and…</button>
+            <button type="button" class="chip" aria-pressed="false" data-start="I just want to know what I’m eating because ">I just want to know what I’m eating because…</button>
+            <button type="button" class="chip" aria-pressed="false" data-start="My child reacts to certain foods, and ">My child reacts to certain foods, and…</button>
+            <button type="button" class="chip" aria-pressed="false" data-start="I keep a religious diet, and ">I keep a religious diet, and…</button>
+          </div>
+          <div class="orow">
+            <button type="button" class="chip" aria-pressed="false" data-start="I react to certain foods, and ">I react to certain foods, and…</button>
+            <button type="button" class="chip" aria-pressed="false" data-start="I want to know what I’m feeding my family because ">I want to know what I’m feeding my family because…</button>
+            <button type="button" class="chip" aria-pressed="false" data-start="I have alpha-gal syndrome, and ">I have alpha-gal syndrome, and…</button>
+            <button type="button" class="chip" aria-pressed="false" data-start="I don’t eat animal products, and ">I don’t eat animal products, and…</button>
+          </div>
+        </div>
+        <p class="draft-status" data-draft-status>✓ Saved as you type. Next, one thing to know about the FDA’s form.</p>
+      </li>
+
+      <li class="cstep" id="fda-form">
+        <div class="cstep-head"><span class="n" aria-hidden="true">2</span><h3>Know the one confusing box</h3></div>
+        <p>The FDA form asks <b>“What is your comment about?”</b> It means who you are. Pick <b>Individual Consumer</b>.</p>
+        <figure class="snap"><img src="assets/fda-dropdown.svg?v=3" width="340" height="206" alt="The FDA form’s dropdown, opened, with Individual Consumer circled." loading="lazy" decoding="async"><figcaption>What it looks like on the FDA’s form</figcaption></figure>
+      </li>
+
+      <li class="cstep" id="send">
+        <div class="cstep-head"><span class="n" aria-hidden="true">3</span><h3>Copy it and finish on the FDA’s form</h3></div>
+        <div class="go">
+          <a class="btn btn-big" href="#" data-link="sign" data-copy-open>Copy &amp; open the FDA form</a>
+          <p class="go-status" data-go-status hidden></p>
+        </div>
+        <ol class="key">
+          <li><b>Paste</b> into the Comment box.<small>On a phone: press and hold in the box, then tap Paste.</small></li>
+          <li>Pick <b>Individual Consumer</b>.</li>
+          <li>Fill in the rest and press <b>Submit Comment</b>.</li>
+        </ol>
+      </li>
+    </ol>
+
+    <p class="after"><b>Signed? Pass it on.</b> Every comment counts, so send this page to someone who cares what’s in their food.</p>
+    <div class="copylink"><span class="copylink-url" data-site-url>foodtransparency.org</span><button type="button" class="copylink-btn" data-copy-link><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Copy link</span></button></div>
   </section>
 
   <!-- ── Stat band ────────────────────────────────────── -->
@@ -398,60 +462,6 @@
     </div>
   </section>
 
-  <!-- ── Sign = comment: the one thing we want visitors to do ── -->
-  <section class="section comment" id="comment" data-petition hidden>
-    <p class="eyebrow">SIGN THE PETITION</p>
-    <h2 class="h2">Your comment is your signature.</h2>
-    <p class="lede" style="margin:16px 0 0; max-width:720px;">The FDA doesn’t take signatures on petitions. It takes public comments, and each one goes on the official record it reviews before deciding. We’ll start yours. You finish it.</p>
-
-    <ol class="csteps">
-      <li class="cstep" id="write">
-        <div class="cstep-head"><span class="n" aria-hidden="true">1</span><h3>Finish the sentence</h3></div>
-        <p>We started it for you. Why does knowing every ingredient matter to you?</p>
-        <label class="sr-only" for="draft">Your comment</label>
-        <textarea id="draft" class="draft" maxlength="5000" rows="3" aria-describedby="draft-error"></textarea>
-        <p class="draft-error" id="draft-error" data-draft-error hidden>Finish the sentence first. A few words in your own voice is enough.</p>
-        <div class="openers" role="group" aria-label="Other ways to start">
-          <div class="orow">
-            <button type="button" class="chip" aria-pressed="false" data-start="Someone in my family reacts to certain foods, and ">Someone in my family reacts to certain foods, and…</button>
-            <button type="button" class="chip" aria-pressed="false" data-start="I just want to know what I’m eating because ">I just want to know what I’m eating because…</button>
-            <button type="button" class="chip" aria-pressed="false" data-start="My child reacts to certain foods, and ">My child reacts to certain foods, and…</button>
-            <button type="button" class="chip" aria-pressed="false" data-start="I keep a religious diet, and ">I keep a religious diet, and…</button>
-          </div>
-          <div class="orow">
-            <button type="button" class="chip" aria-pressed="false" data-start="I react to certain foods, and ">I react to certain foods, and…</button>
-            <button type="button" class="chip" aria-pressed="false" data-start="I want to know what I’m feeding my family because ">I want to know what I’m feeding my family because…</button>
-            <button type="button" class="chip" aria-pressed="false" data-start="I have alpha-gal syndrome, and ">I have alpha-gal syndrome, and…</button>
-            <button type="button" class="chip" aria-pressed="false" data-start="I don’t eat animal products, and ">I don’t eat animal products, and…</button>
-          </div>
-        </div>
-        <p class="draft-status" data-draft-status>✓ Saved as you type. Next, one thing to know about the FDA’s form.</p>
-      </li>
-
-      <li class="cstep" id="fda-form">
-        <div class="cstep-head"><span class="n" aria-hidden="true">2</span><h3>Know the one confusing box</h3></div>
-        <p>The FDA form asks <b>“What is your comment about?”</b> It means who you are. Pick <b>Individual Consumer</b>.</p>
-        <figure class="snap"><img src="assets/fda-dropdown.svg?v=3" width="340" height="206" alt="The FDA form’s dropdown, opened, with Individual Consumer circled." loading="lazy" decoding="async"><figcaption>What it looks like on the FDA’s form</figcaption></figure>
-      </li>
-
-      <li class="cstep" id="send">
-        <div class="cstep-head"><span class="n" aria-hidden="true">3</span><h3>Copy it and finish on the FDA’s form</h3></div>
-        <div class="go">
-          <a class="btn btn-big" href="#" data-link="sign" data-copy-open>Copy &amp; open the FDA form</a>
-          <p class="go-status" data-go-status hidden></p>
-        </div>
-        <ol class="key">
-          <li><b>Paste</b> into the Comment box.<small>On a phone: press and hold in the box, then tap Paste.</small></li>
-          <li>Pick <b>Individual Consumer</b>.</li>
-          <li>Fill in the rest and press <b>Submit Comment</b>.</li>
-        </ol>
-      </li>
-    </ol>
-
-    <p class="after"><b>Signed? Pass it on.</b> Every comment counts, so send this page to someone who cares what’s in their food.</p>
-    <div class="copylink"><span class="copylink-url" data-site-url>foodtransparency.org</span><button type="button" class="copylink-btn" data-copy-link><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Copy link</span></button></div>
-  </section>
-
   <!-- ── Stay informed: sign-up form (embedded Google Form; responses go to the coalition's Google Sheet) ── -->
   <section class="cream updates" id="stay-informed">
     <div class="updates-row">
@@ -518,9 +528,10 @@
     <h2 style="margin:20px 0 0; font:900 clamp(46px,10vw,92px)/1 var(--sans); letter-spacing:-0.04em;">Every. Single.<br>Ingredient.</h2>
     <p style="margin:24px auto 0; font:400 clamp(17px,2.2vw,20px)/1.5 var(--sans); color:#b9b3a6; max-width:560px;">On the FDA’s site, your comment is your signature. It takes about 2 minutes.</p>
     <div style="margin-top:40px; display:flex; flex-wrap:wrap; justify-content:center; gap:16px;">
-      <a class="btn btn-light" href="#comment">Sign the petition</a>
+      <a class="btn btn-light" href="#comment">Sign the petition in 3 steps ↑</a>
       <a class="btn btn-ghost" href="#" data-link="filing">Read the petition</a>
     </div>
+    <p class="direct direct-dark">Already know how? <a href="#" data-link="sign" data-direct>Go straight to the FDA form ↗</a></p>
     <p style="margin:44px 0 0; font:400 17px var(--sans); color:#fff;">Because we just want to know what we can eat.</p>
   </section>
 </main>
@@ -695,6 +706,9 @@
     window.va('event', { name: name });
     window.va('pageview', { route: '/events/' + name, path: '/events/' + name });
   }
+  document.querySelectorAll('[data-direct]').forEach(function (a) {
+    a.addEventListener('click', function () { track('direct-fda-click'); });
+  });
   document.querySelectorAll('a[href="#comment"]').forEach(function (a) {
     a.addEventListener('click', function () { track('sign-click'); });
   });
